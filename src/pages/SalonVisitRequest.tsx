@@ -1,10 +1,20 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { Mail } from 'lucide-react';
 import PageMeta from '@/components/PageMeta';
 import ScrollReveal from '@/components/ScrollReveal';
 import ImageReveal from '@/components/ImageReveal';
+import WhatsAppIcon from '@/components/WhatsAppIcon';
 import { images } from '@/images';
+import {
+  CONTACT_EMAIL,
+  WHATSAPP_DISPLAY,
+  buildMailtoUrl,
+  buildWhatsAppUrl,
+  type SubmissionChannel,
+} from '@/utils/contact';
 
 export default function SalonVisitRequest() {
+  const formRef = useRef<HTMLFormElement>(null);
   const [form, setForm] = useState({
     salonName: '',
     ownerName: '',
@@ -13,7 +23,9 @@ export default function SalonVisitRequest() {
     appointmentTime: '',
   });
 
-  const [message, setMessage] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
+  const [submittedChannel, setSubmittedChannel] = useState<SubmissionChannel | null>(null);
+  const [lastActionUrl, setLastActionUrl] = useState('');
 
   // Calculate tomorrow using the user's local date.
   const getTomorrowDate = () => {
@@ -36,19 +48,53 @@ export default function SalonVisitRequest() {
       ...form,
       [event.target.name]: event.target.value,
     });
+    setErrorMessage('');
+    setSubmittedChannel(null);
+  };
+
+  const buildVisitMessage = () =>
+    [
+      'Salon Visit Request',
+      '',
+      `Salon Name: ${form.salonName.trim()}`,
+      `Owner Name: ${form.ownerName.trim()}`,
+      `Salon Location: ${form.salonLocation.trim()}`,
+      `Preferred Date: ${form.appointmentDate}`,
+      `Preferred Time: ${form.appointmentTime}`,
+    ].join('\n');
+
+  const sendVisitRequest = (channel: SubmissionChannel) => {
+    if (formRef.current && !formRef.current.reportValidity()) {
+      return;
+    }
+
+    if (form.appointmentDate < tomorrow) {
+      setErrorMessage('Please select an appointment date starting from tomorrow.');
+      setSubmittedChannel(null);
+      return;
+    }
+
+    setErrorMessage('');
+    const body = buildVisitMessage();
+
+    if (channel === 'whatsapp') {
+      const whatsappUrl = buildWhatsAppUrl(body);
+      setLastActionUrl(whatsappUrl);
+      setSubmittedChannel('whatsapp');
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      return;
+    }
+
+    const subject = `Salon Visit Request - ${form.salonName.trim()}`;
+    const mailtoUrl = buildMailtoUrl(subject, body);
+    setLastActionUrl(mailtoUrl);
+    setSubmittedChannel('email');
+    window.location.href = mailtoUrl;
   };
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-
-    if (form.appointmentDate < tomorrow) {
-      setMessage('Please select an appointment date starting from tomorrow.');
-      return;
-    }
-
-    setMessage(
-      'Your salon visit request is ready. Connect this form to your backend to receive and confirm appointment requests.'
-    );
+    sendVisitRequest('email');
   };
 
   return (
@@ -168,7 +214,7 @@ export default function SalonVisitRequest() {
                   </p>
                 </div>
 
-                <form onSubmit={handleSubmit} className="space-y-5">
+                <form ref={formRef} onSubmit={handleSubmit} className="space-y-5">
 
                   {/* Salon name */}
                   <div>
@@ -280,20 +326,64 @@ export default function SalonVisitRequest() {
                   </div>
 
                   {/* Submit */}
-                  <button
-                    type="submit"
-                    className="flex w-full items-center justify-center gap-2 rounded-full bg-[#A3AD91] px-6 py-4 text-sm font-bold uppercase tracking-wider text-[#292521] transition hover:bg-[#929D80]"
-                  >
-                    Request a Salon Visit
-                    <span aria-hidden>→</span>
-                  </button>
+                  <div className="grid gap-3 pt-1 sm:grid-cols-2">
+                    <button
+                      type="submit"
+                      className="flex w-full items-center justify-center gap-2 rounded-full bg-[#292521] px-6 py-4 text-sm font-bold uppercase tracking-wider text-white transition hover:bg-[#3A342E]"
+                    >
+                      <Mail size={16} aria-hidden />
+                      Send via Email
+                    </button>
 
-                  {message && (
+                    <button
+                      type="button"
+                      onClick={() => sendVisitRequest('whatsapp')}
+                      className="flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-4 text-sm font-bold uppercase tracking-wider text-[#241C19] transition hover:bg-[#1EBE5D]"
+                    >
+                      <WhatsAppIcon size={17} />
+                      Send via WhatsApp
+                    </button>
+                  </div>
+
+                  {errorMessage && (
+                    <p
+                      role="alert"
+                      className="rounded-xl bg-[#FDF2EE] p-4 text-sm leading-relaxed text-[#A9684F]"
+                    >
+                      {errorMessage}
+                    </p>
+                  )}
+
+                  {submittedChannel && (
                     <p
                       role="status"
-                      className="rounded-xl bg-[#F7F3EC] p-4 text-sm leading-relaxed text-[#665E54]"
+                      className="rounded-xl bg-[#EEF0E7] p-4 text-sm leading-relaxed text-[#292521]"
                     >
-                      {message}
+                      {submittedChannel === 'whatsapp' ? (
+                        <>
+                          Opening WhatsApp to send your salon visit request to{' '}
+                          <span className="font-semibold">{WHATSAPP_DISPLAY}</span>.{' '}
+                          <a
+                            href={lastActionUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-semibold underline hover:text-[#665E54]"
+                          >
+                            Open WhatsApp again
+                          </a>
+                        </>
+                      ) : (
+                        <>
+                          Opening your email app to send your salon visit request to{' '}
+                          <span className="font-semibold">{CONTACT_EMAIL}</span>.{' '}
+                          <a
+                            href={lastActionUrl}
+                            className="font-semibold underline hover:text-[#665E54]"
+                          >
+                            Click here if it didn&apos;t open
+                          </a>
+                        </>
+                      )}
                     </p>
                   )}
 
