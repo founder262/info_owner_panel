@@ -1,0 +1,56 @@
+/* Responsive guards: prevent overflow and collisions at every width */
+
+.rz-frame {
+  overflow: hidden;
+  position: relative;
+}
+
+.rz-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Floating interface chips in the hero stay inside bounds on small screens */
+@media (max-width: 640px) {
+  .rz-hide-chip {
+    display: none;
+  }
+}
+
+/* Keep marquee items from touching container edges on narrow screens */
+.rz-marquee-mask {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+
+/* Video containers keep a fixed aspect ratio at all widths */
+.rz-video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #241c19;
+  overflow: hidden;
+}
+
+.rz-video-frame video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
