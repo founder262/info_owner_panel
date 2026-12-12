@@ -5,63 +5,85 @@ import { images } from '@/images';
 export default function Introduction() {
   return (
     <section className="section bg-ivory">
-      <div className="shell grid items-center gap-8 md:gap-12 lg:grid-cols-2 lg:gap-20">
+      <div className="shell">
 
-        {/* Introduction image — first on mobile */}
-        <ScrollReveal className="order-1 lg:order-1">
-          <div className="mx-auto w-full max-w-[560px]">
-            <ImageReveal
-              asset={images.homeIntroMain}
-              aspect="4 / 3"
-              sizes="(max-width: 1024px) 100vw, 50vw"
-            />
-          </div>
-        </ScrollReveal>
-
-        {/* Introduction content — below image on mobile */}
-        <ScrollReveal delay={120} className="order-2 lg:order-2">
+        {/* Mobile and Tablet Eyebrow */}
+        <div className="mb-6 lg:hidden">
           <p className="eyebrow">
             <span className="eyebrow-line" aria-hidden />
             What REZ1 does
           </p>
+        </div>
 
-          <h2 className="mt-4 text-[clamp(1.5rem,3.2vw,2.25rem)] font-bold">
-            Bringing salons and customers closer.
-          </h2>
+        <div className="grid items-center gap-8 md:gap-12 lg:grid-cols-2 lg:gap-20">
 
-          <p className="mt-5 text-[15px] leading-relaxed text-taupe md:text-[16.5px]">
-            REZ1 is an online booking platform for salons. Customers discover
-            participating salons, explore what each one offers and find
-            appointment times that fit their schedule — all in one place.
-          </p>
+          {/* Introduction Image */}
 
-          <p className="mt-4 text-[15px] leading-relaxed text-taupe md:text-[16.5px]">
-            For salons, REZ1 opens a digital door: a place to present your
-            salon, list your services and be found by people actively looking
-            for their next appointment.
-          </p>
-
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            <div className="border-l-2 border-sage pl-4">
-              <p className="font-heading text-[14px] font-bold text-ink">
-                For customers
-              </p>
-              <p className="mt-1 text-[13.5px] leading-relaxed text-taupe">
-                A clearer way to find the right salon.
-              </p>
+          <ScrollReveal className="order-2 min-w-0 lg:order-1">
+            <div className="mx-auto w-full max-w-[560px]">
+              <ImageReveal
+                asset={images.homeIntroMain}
+                aspect="4 / 3"
+                sizes="(max-width: 1024px) 100vw, 50vw"
+              />
             </div>
+          </ScrollReveal>
 
-            <div className="border-l-2 border-terracotta pl-4">
-              <p className="font-heading text-[14px] font-bold text-ink">
-                For salons
+          {/* Introduction Content */}
+
+          <ScrollReveal delay={120} className="order-3 min-w-0 lg:order-2">
+            <div className="max-w-xl">
+
+              {/* Desktop Eyebrow */}
+              <p className="eyebrow hidden lg:flex">
+                <span className="eyebrow-line" aria-hidden />
+                What REZ1 does
               </p>
-              <p className="mt-1 text-[13.5px] leading-relaxed text-taupe">
-                A digital presence that works for you.
+
+              <h2 className="mt-0 text-[clamp(1.5rem,3.2vw,2.25rem)] font-bold lg:mt-4">
+                Bringing salons and customers closer.
+              </h2>
+
+              <p className="mt-5 text-[15px] leading-relaxed text-taupe md:text-[16.5px]">
+                REZ1 is an online booking platform for salons. Customers
+                discover participating salons, explore what each one offers
+                and find appointment times that fit their schedule — all in
+                one place.
               </p>
+
+              <p className="mt-4 text-[15px] leading-relaxed text-taupe md:text-[16.5px]">
+                For salons, REZ1 opens a digital door: a place to present
+                your salon, list your services and be found by people
+                actively looking for their next appointment.
+              </p>
+
+              <div className="mt-8 grid gap-4 sm:grid-cols-2">
+
+                <div className="border-l-2 border-sage pl-4">
+                  <p className="font-heading text-[14px] font-bold text-ink">
+                    For customers
+                  </p>
+
+                  <p className="mt-1 text-[13.5px] leading-relaxed text-taupe">
+                    A clearer way to find the right salon.
+                  </p>
+                </div>
+
+                <div className="border-l-2 border-terracotta pl-4">
+                  <p className="font-heading text-[14px] font-bold text-ink">
+                    For salons
+                  </p>
+
+                  <p className="mt-1 text-[13.5px] leading-relaxed text-taupe">
+                    A digital presence that works for you.
+                  </p>
+                </div>
+
+              </div>
             </div>
-          </div>
-        </ScrollReveal>
+          </ScrollReveal>
 
+        </div>
       </div>
     </section>
   );

@@ -5,7 +5,7 @@ const links = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About' },
   { to: '/customers', label: 'Customers' },
-  { to: '/salon-owners', label: 'Salon Owners' },
+  { to: '/salon-owners', label: 'Owners' },
   { to: '/salon-promotion', label: 'Promote Your Salon' },
 ];
 
@@ -39,29 +39,36 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   const isActive = (path: string) => {
-    if (path === '/') return pathname === '/';
+    if (path === '/') {
+      return pathname === '/';
+    }
 
     return pathname === path || pathname.startsWith(`${path}/`);
   };
 
+  // Track scrolling
   useEffect(() => {
-    const onScroll = () => {
+    const handleScroll = () => {
       setScrolled(window.scrollY > 24);
     };
 
-    onScroll();
+    handleScroll();
 
-    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('scroll', handleScroll, {
+      passive: true,
+    });
 
     return () => {
-      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('scroll', handleScroll);
     };
   }, []);
 
+  // Close menu whenever the route changes
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
 
+  // Prevent background scrolling while the menu is open
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
 
@@ -70,10 +77,25 @@ export default function Navbar() {
     };
   }, [open]);
 
+  // Close menu using Escape key
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
+
   return (
     <header
       className={`
-        fixed inset-x-0 top-0 z-50
+        fixed inset-x-0 top-0 z-[100]
         bg-espresso
         transition-shadow duration-500 ease-soft
         ${
@@ -83,6 +105,7 @@ export default function Navbar() {
         }
       `}
     >
+      {/* Main Navbar */}
       <nav
         className="
           shell flex h-16 items-center justify-between
@@ -90,10 +113,9 @@ export default function Navbar() {
         "
         aria-label="Main navigation"
       >
-        {/* REZ1 Logo - Left side */}
         <Logo />
 
-        {/* Desktop navigation */}
+        {/* Desktop Navigation */}
         <ul className="hidden items-center gap-8 lg:flex">
           {links.map((link) => {
             const active = isActive(link.to);
@@ -116,7 +138,6 @@ export default function Navbar() {
                 >
                   {link.label}
 
-                  {/* Active page underline */}
                   <span
                     className={`
                       absolute bottom-0 left-0 h-[1.5px]
@@ -134,11 +155,13 @@ export default function Navbar() {
           })}
         </ul>
 
-        {/* Desktop Contact button */}
+        {/* Desktop Contact Button */}
         <div className="hidden lg:block">
           <Link
             to="/contact"
-            aria-current={pathname === '/contact' ? 'page' : undefined}
+            aria-current={
+              pathname === '/contact' ? 'page' : undefined
+            }
             className={`
               inline-flex items-center rounded-full px-5 py-2.5
               font-heading text-[13px] font-bold uppercase
@@ -154,7 +177,7 @@ export default function Navbar() {
           </Link>
         </div>
 
-        {/* Mobile menu button */}
+        {/* Mobile and Tablet Menu Toggle */}
         <button
           type="button"
           onClick={() => setOpen((value) => !value)}
@@ -166,9 +189,11 @@ export default function Navbar() {
             lg:hidden
           "
           aria-expanded={open}
+          aria-controls="mobile-navigation"
           aria-label={open ? 'Close menu' : 'Open menu'}
         >
           <span className="relative block h-3.5 w-5">
+            {/* Top Line */}
             <span
               className={`
                 absolute left-0 top-0 h-[1.5px] w-full bg-current
@@ -181,14 +206,17 @@ export default function Navbar() {
               `}
             />
 
+            {/* Middle Line */}
             <span
               className={`
                 absolute left-0 top-1/2 h-[1.5px] w-full
-                -translate-y-1/2 bg-current transition-all duration-300
+                -translate-y-1/2 bg-current
+                transition-all duration-300
                 ${open ? 'opacity-0' : 'opacity-100'}
               `}
             />
 
+            {/* Bottom Line */}
             <span
               className={`
                 absolute bottom-0 left-0 h-[1.5px] w-full bg-current
@@ -204,16 +232,18 @@ export default function Navbar() {
         </button>
       </nav>
 
-      {/* Mobile menu */}
+      {/* Mobile and Tablet Menu */}
       <div
+        id="mobile-navigation"
+        aria-hidden={!open}
         className={`
           overflow-hidden bg-espresso
-          transition-[max-height,opacity] duration-500 ease-soft
+          transition-[max-height,opacity] duration-300 ease-soft
           lg:hidden
           ${
             open
-              ? 'max-h-[420px] opacity-100'
-              : 'max-h-0 opacity-0'
+              ? 'visible max-h-[520px] opacity-100'
+              : 'invisible max-h-0 opacity-0'
           }
         `}
       >
@@ -225,6 +255,7 @@ export default function Navbar() {
               <li key={link.to}>
                 <Link
                   to={link.to}
+                  tabIndex={open ? 0 : -1}
                   aria-current={active ? 'page' : undefined}
                   className={`
                     flex items-center justify-between
@@ -238,7 +269,9 @@ export default function Navbar() {
                     }
                   `}
                   style={{
-                    transitionDelay: open ? `${index * 40}ms` : '0ms',
+                    transitionDelay: open
+                      ? `${index * 40}ms`
+                      : '0ms',
                   }}
                 >
                   {link.label}
@@ -254,10 +287,14 @@ export default function Navbar() {
             );
           })}
 
+          {/* Mobile Contact Button */}
           <li>
             <Link
               to="/contact"
-              aria-current={pathname === '/contact' ? 'page' : undefined}
+              tabIndex={open ? 0 : -1}
+              aria-current={
+                pathname === '/contact' ? 'page' : undefined
+              }
               className={`
                 mt-2 block rounded-xl px-4 py-3 text-center
                 font-heading text-[14px] font-bold uppercase

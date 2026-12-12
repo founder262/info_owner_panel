@@ -3,8 +3,6 @@ import {
   Store,
   ListChecks,
   CalendarDays,
-  Route,
-  Compass,
 } from 'lucide-react';
 
 import PageMeta from '@/components/PageMeta';
@@ -37,29 +35,6 @@ const steps = [
   },
 ];
 
-const journey = [
-  {
-    step: '01',
-    label: 'Search',
-    text: 'Look through participating salons on REZ1.',
-  },
-  {
-    step: '02',
-    label: 'Compare',
-    text: 'Read salon profiles and their listed services.',
-  },
-  {
-    step: '03',
-    label: 'Choose a time',
-    text: 'Find appointment availability that suits your schedule.',
-  },
-  {
-    step: '04',
-    label: 'Confirm',
-    text: 'Secure the appointment through the REZ1 booking platform.',
-  },
-];
-
 export default function Customers() {
   return (
     <>
@@ -69,14 +44,17 @@ export default function Customers() {
         path="/customers"
       />
 
-      {/* Hero */}
+      {/* =========================================
+          CUSTOMER HERO
+      ========================================= */}
+
       <section className="rz-frame relative overflow-hidden bg-ivory text-ink">
         <div
           className="pointer-events-none absolute -left-32 bottom-0 h-[420px] w-[420px] rounded-full bg-sage/15 blur-[110px]"
           aria-hidden
         />
 
-        <div className="shell relative grid gap-10 pb-section pt-28 md:gap-12 md:pt-36 lg:grid-cols-[1fr_0.9fr] lg:items-center">
+        <div className="shell relative grid gap-10 pb-section pt-16 md:gap-12 md:pt-24 lg:grid-cols-[1fr_0.9fr] lg:items-center">
 
           {/* Hero Content */}
           <div className="max-w-xl">
@@ -114,11 +92,14 @@ export default function Customers() {
         </div>
       </section>
 
-      {/* Salon Profiles */}
+      {/* =========================================
+          SALON PROFILES
+      ========================================= */}
+
       <section className="section bg-ivory">
         <div className="shell grid min-w-0 items-center gap-8 md:gap-10 lg:grid-cols-2 lg:gap-20">
 
-          {/* Salon Profile Content - First on Mobile and Tablet */}
+          {/* Salon Profile Content */}
           <ScrollReveal
             delay={120}
             className="order-1 min-w-0 lg:order-2"
@@ -144,7 +125,7 @@ export default function Customers() {
             </p>
           </ScrollReveal>
 
-          {/* Salon Image - Second on Mobile and Tablet */}
+          {/* Salon Image */}
           <ScrollReveal
             className="order-2 w-full min-w-0 lg:order-1"
           >
@@ -160,7 +141,10 @@ export default function Customers() {
         </div>
       </section>
 
-      {/* What You Can Do */}
+      {/* =========================================
+          WHAT YOU CAN DO
+      ========================================= */}
+
       <section className="section bg-white">
         <div className="shell">
           <SectionHeading
@@ -193,66 +177,68 @@ export default function Customers() {
         </div>
       </section>
 
-{/* Customer Booking Journey Video */}
-<section className="section bg-ivory">
-  <div className="shell grid min-w-0 items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+      {/* =========================================
+          CUSTOMER BOOKING JOURNEY VIDEO
+      ========================================= */}
 
-    {/* Customer Journey Description */}
-    <ScrollReveal>
-      <p className="eyebrow text-sage">
-        <span className="eyebrow-line" aria-hidden />
-        Your salon journey
-      </p>
+      <section className="section bg-ivory">
+        <div className="shell grid min-w-0 items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
 
-      <h2 className="mt-4 text-[clamp(1.5rem,3.2vw,2.25rem)] font-bold leading-tight text-ink">
-        From finding your salon to enjoying your next visit.
-      </h2>
+          {/* Customer Journey Description */}
+          <ScrollReveal>
+            <p className="eyebrow text-sage">
+              <span className="eyebrow-line" aria-hidden />
+              Your salon journey
+            </p>
 
-      <p className="mt-5 text-[15px] leading-relaxed text-taupe md:text-[16px]">
-        Discover participating salons on REZ1, explore their profiles
-        and services, and find a salon that matches your preferences.
-      </p>
+            <h2 className="mt-4 text-[clamp(1.5rem,3.2vw,2.25rem)] font-bold leading-tight text-ink">
+              From finding your salon to enjoying your next visit.
+            </h2>
 
-      <p className="mt-4 text-[15px] leading-relaxed text-taupe md:text-[16px]">
-        Check available appointment times, choose a slot that suits
-        your schedule and confirm your booking through the REZ1 platform.
-      </p>
-    </ScrollReveal>
+            <p className="mt-5 text-[15px] leading-relaxed text-taupe md:text-[16px]">
+              Discover participating salons on REZ1, explore their profiles
+              and services, and find a salon that matches your preferences.
+            </p>
 
-    {/* Customer Explainer Video */}
-    <ScrollReveal delay={120} className="min-w-0">
-      <div className="w-full overflow-hidden rounded-[26px] bg-espresso shadow-sm">
-        <video
-          className="block aspect-video w-full object-cover"
-          src="/videos/customers/customer-explainer.mp4"
-          poster="/images/videos/customers/customer-thumbnail.webp"
-          autoPlay
-          muted
-          loop
-          playsInline
-          controls={false}
-          disablePictureInPicture
-          disableRemotePlayback
-          preload="auto"
-          aria-label="Discovering and booking salons through REZ1"
-        >
-          Your browser does not support video playback.
-        </video>
-      </div>
+            <p className="mt-4 text-[15px] leading-relaxed text-taupe md:text-[16px]">
+              Check available appointment times, choose a slot that suits
+              your schedule and confirm your booking through the REZ1 platform.
+            </p>
+          </ScrollReveal>
 
-      <h3 className="mt-4 text-xl font-bold text-ink">
-        Your next salon visit starts here.
-      </h3>
+          {/* Customer Explainer Video */}
+          <ScrollReveal delay={120} className="min-w-0">
+            <div className="w-full overflow-hidden rounded-[26px] bg-espresso shadow-sm">
+              <video
+                className="block aspect-video w-full object-cover"
+                src="/videos/customers/customer-explainer.mp4"
+                poster="/images/videos/customers/customer-thumbnail.webp"
+                autoPlay
+                muted
+                loop
+                playsInline
+                controls={false}
+                disablePictureInPicture
+                disableRemotePlayback
+                preload="auto"
+                aria-label="Discovering and booking salons through REZ1"
+              >
+                Your browser does not support video playback.
+              </video>
+            </div>
 
-      <p className="mt-2 text-sm leading-relaxed text-taupe">
-        Discover salons, explore services and find an appointment
-        that works for you with REZ1.
-      </p>
-    </ScrollReveal>
+            <h3 className="mt-4 text-xl font-bold text-ink">
+              Your next salon visit starts here.
+            </h3>
 
-  </div>
-</section>
+            <p className="mt-2 text-sm leading-relaxed text-taupe">
+              Discover salons, explore services and find an appointment
+              that works for you with REZ1.
+            </p>
+          </ScrollReveal>
 
+        </div>
+      </section>
     </>
   );
 }
