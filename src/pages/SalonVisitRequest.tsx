@@ -1,10 +1,12 @@
 import { useRef, useState } from 'react';
 import { Mail } from 'lucide-react';
+
 import PageMeta from '@/components/PageMeta';
 import ScrollReveal from '@/components/ScrollReveal';
 import ImageReveal from '@/components/ImageReveal';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
 import { images } from '@/images';
+
 import {
   CONTACT_EMAIL,
   WHATSAPP_DISPLAY,
@@ -13,18 +15,74 @@ import {
   type SubmissionChannel,
 } from '@/utils/contact';
 
+type BusinessType = 'salon' | 'pets' | 'spa';
+
+const businessNames: Record<BusinessType, string> = {
+  salon: 'Salon',
+  pets: 'Pet Care',
+  spa: 'Spa',
+};
+
+const pageContent = {
+  heading: "Let's grow your business with REZ1.",
+
+  description:
+    "Meet our team and discover how your business can become part of the REZ1 platform. Whether you run a salon, pet care business or spa, we'll help you establish your digital presence, showcase your services and explore opportunities to reach more customers.",
+
+  partnershipTitle: 'More than just a business listing.',
+
+  partnershipDescription:
+    'REZ1 gives your business a digital space to showcase what you offer and connect with potential customers. Our team will guide you through the platform and explain how your business can benefit from being part of REZ1.',
+
+  benefits: [
+    {
+      title: 'Get your business discovered.',
+      description:
+        'Present your business information and make your services easier for potential customers to explore.',
+    },
+    {
+      title: 'Showcase your services.',
+      description:
+        'Display your offerings clearly so customers can understand what your business provides.',
+    },
+    {
+      title: 'Explore promotional opportunities.',
+      description:
+        'Discover ways to promote your business, highlight special offers and improve your visibility through REZ1.',
+    },
+  ],
+};
+
+function getBusinessType(): BusinessType {
+  const params = new URLSearchParams(window.location.search);
+  const type = params.get('type');
+
+  if (type === 'pets' || type === 'spa') {
+    return type;
+  }
+
+  return 'salon';
+}
+
 export default function SalonVisitRequest() {
+  const businessType = getBusinessType();
+  const businessName = businessNames[businessType];
+
   const formRef = useRef<HTMLFormElement>(null);
+
   const [form, setForm] = useState({
-    salonName: '',
+    businessName: '',
     ownerName: '',
-    salonLocation: '',
+    businessLocation: '',
     appointmentDate: '',
     appointmentTime: '',
   });
 
   const [errorMessage, setErrorMessage] = useState('');
-  const [submittedChannel, setSubmittedChannel] = useState<SubmissionChannel | null>(null);
+
+  const [submittedChannel, setSubmittedChannel] =
+    useState<SubmissionChannel | null>(null);
+
   const [lastActionUrl, setLastActionUrl] = useState('');
 
   // Calculate tomorrow using the user's local date.
@@ -44,23 +102,28 @@ export default function SalonVisitRequest() {
   const handleChange = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
-    setForm({
-      ...form,
+    setForm((previous) => ({
+      ...previous,
       [event.target.name]: event.target.value,
-    });
+    }));
+
     setErrorMessage('');
     setSubmittedChannel(null);
   };
 
+  // Include the business category in the enquiry for internal identification.
   const buildVisitMessage = () =>
     [
-      'Salon Visit Request',
+      'REZ1 BUSINESS PARTNERSHIP ENQUIRY',
       '',
-      `Salon Name: ${form.salonName.trim()}`,
-      `Owner Name: ${form.ownerName.trim()}`,
-      `Salon Location: ${form.salonLocation.trim()}`,
-      `Preferred Date: ${form.appointmentDate}`,
-      `Preferred Time: ${form.appointmentTime}`,
+      `Business Category: ${businessName}`,
+      `Business Name: ${form.businessName.trim()}`,
+      `Owner / Contact Person: ${form.ownerName.trim()}`,
+      `Business Location: ${form.businessLocation.trim()}`,
+      `Preferred Meeting Date: ${form.appointmentDate}`,
+      `Preferred Meeting Time: ${form.appointmentTime}`,
+      '',
+      'Submitted through the REZ1 website.',
     ].join('\n');
 
   const sendVisitRequest = (channel: SubmissionChannel) => {
@@ -69,26 +132,35 @@ export default function SalonVisitRequest() {
     }
 
     if (form.appointmentDate < tomorrow) {
-      setErrorMessage('Please select an appointment date starting from tomorrow.');
+      setErrorMessage(
+        'Please select a meeting date starting from tomorrow.'
+      );
+
       setSubmittedChannel(null);
       return;
     }
 
     setErrorMessage('');
+
     const body = buildVisitMessage();
 
     if (channel === 'whatsapp') {
       const whatsappUrl = buildWhatsAppUrl(body);
+
       setLastActionUrl(whatsappUrl);
       setSubmittedChannel('whatsapp');
+
       window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
       return;
     }
 
-    const subject = `Salon Visit Request - ${form.salonName.trim()}`;
+    const subject = `REZ1 Business Partnership Enquiry - ${form.businessName.trim()} (${businessName})`;
+
     const mailtoUrl = buildMailtoUrl(subject, body);
+
     setLastActionUrl(mailtoUrl);
     setSubmittedChannel('email');
+
     window.location.href = mailtoUrl;
   };
 
@@ -100,38 +172,41 @@ export default function SalonVisitRequest() {
   return (
     <>
       <PageMeta
-        title="List & Promote Your Salon - REZ1"
-        description="Meet the REZ1 team, list your salon, explore advertising opportunities and share special offers with customers through the REZ1 platform."
+        title="Business Partnership - REZ1"
+        description="Connect your salon, pet care business or spa with REZ1. Meet our team and discover opportunities to showcase your services and reach more customers."
         path="/salon-visit-request"
       />
 
       <section className="bg-[#F7F3EC] py-16 md:py-24">
         <div className="shell">
 
-          {/* Page heading */}
+          {/* =========================================
+              PAGE HEADING
+          ========================================= */}
+
           <ScrollReveal className="mx-auto mb-12 max-w-3xl text-center">
             <p className="eyebrow justify-center">
               <span className="eyebrow-line" aria-hidden />
-              REZ1 Salon Partnership
+              REZ1 Business Partnership
             </p>
 
             <h1 className="mt-5 text-[clamp(2rem,4vw,3.25rem)] font-bold leading-tight text-[#292521]">
-              Let's grow your salon with REZ1.
+              {pageContent.heading}
             </h1>
 
             <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-[#91877E] md:text-[17px]">
-              Meet our team in person and discover how your salon can become
-              part of the REZ1 platform. From creating your salon's digital
-              presence to promoting your business through advertisements
-              and special offers, we'll help you understand the opportunities
-              available through REZ1.
+              {pageContent.description}
             </p>
           </ScrollReveal>
 
-          {/* Main content */}
+          {/* =========================================
+              MAIN CONTENT
+          ========================================= */}
+
           <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
 
-            {/* Image and supporting content - image unchanged */}
+            {/* LEFT SIDE - IMAGE AND CONTENT */}
+
             <ScrollReveal>
               <div className="overflow-hidden rounded-3xl">
                 <ImageReveal
@@ -144,59 +219,38 @@ export default function SalonVisitRequest() {
 
               <div className="mt-7">
                 <h2 className="text-2xl font-bold text-[#292521]">
-                  More than a salon listing.
+                  {pageContent.partnershipTitle}
                 </h2>
 
                 <p className="mt-3 text-[15px] leading-relaxed text-[#91877E]">
-                  Our team will visit your salon to introduce REZ1 and
-                  explain how your business can connect with customers
-                  through the platform.
+                  {pageContent.partnershipDescription}
                 </p>
 
-                <div className="mt-6 space-y-5">
+                <div className="mt-7 space-y-6">
+                  {pageContent.benefits.map((benefit, index) => (
+                    <div
+                      key={benefit.title}
+                      className="border-l-2 border-[#A3AD91] pl-4"
+                    >
+                      <h3 className="font-semibold text-[#292521]">
+                        {benefit.title}
+                      </h3>
 
-                  {/* Salon listing */}
-                  <div>
-                    <h3 className="font-semibold text-[#292521]">
-                      Get your salon discovered.
-                    </h3>
-                    <p className="mt-1 text-sm leading-relaxed text-[#91877E]">
-                      Present your salon, showcase your services and make
-                      your business easier for customers to discover.
-                    </p>
-                  </div>
-
-                  {/* Advertisements */}
-                  <div>
-                    <h3 className="font-semibold text-[#292521]">
-                      Advertise your salon.
-                    </h3>
-                    <p className="mt-1 text-sm leading-relaxed text-[#91877E]">
-                      Explore opportunities to run salon advertisements
-                      through the REZ1 Owner Panel and reach customers
-                      browsing the Customer Panel.
-                    </p>
-                  </div>
-
-                  {/* Special offers */}
-                  <div>
-                    <h3 className="font-semibold text-[#292521]">
-                      Share special offers.
-                    </h3>
-                    <p className="mt-1 text-sm leading-relaxed text-[#91877E]">
-                      Learn how to create promotional offers through your
-                      Owner Panel and share them with potential customers
-                      on REZ1.
-                    </p>
-                  </div>
-
+                      <p className="mt-1 text-sm leading-relaxed text-[#91877E]">
+                        {benefit.description}
+                      </p>
+                    </div>
+                  ))}
                 </div>
               </div>
             </ScrollReveal>
 
-            {/* Appointment form - unchanged */}
+            {/* RIGHT SIDE - ENQUIRY FORM */}
+
             <ScrollReveal delay={120}>
               <div className="rounded-3xl border border-[#E9E2D8] bg-white p-6 shadow-sm sm:p-9">
+
+                {/* Form Heading */}
 
                 <div className="mb-8">
                   <p className="eyebrow">
@@ -205,39 +259,46 @@ export default function SalonVisitRequest() {
                   </p>
 
                   <h2 className="mt-4 text-2xl font-bold text-[#292521]">
-                    Salon visit details
+                    Business Details
                   </h2>
 
-                  <p className="mt-2 text-sm text-[#91877E]">
-                    Enter your salon details and preferred appointment slot
-                    for our team to visit.
+                  <p className="mt-2 text-sm leading-relaxed text-[#91877E]">
+                    Share your business details and preferred meeting time.
+                    Our team will get an opportunity to understand your
+                    business and introduce you to REZ1.
                   </p>
                 </div>
 
-                <form ref={formRef} onSubmit={handleSubmit} className="space-y-5">
+                <form
+                  ref={formRef}
+                  onSubmit={handleSubmit}
+                  className="space-y-5"
+                >
 
-                  {/* Salon name */}
+                  {/* Business Name */}
+
                   <div>
                     <label
-                      htmlFor="salonName"
+                      htmlFor="businessName"
                       className="mb-2 block text-sm font-semibold text-[#292521]"
                     >
-                      Salon Name *
+                      Business Name *
                     </label>
 
                     <input
-                      id="salonName"
-                      name="salonName"
+                      id="businessName"
+                      name="businessName"
                       type="text"
                       required
-                      value={form.salonName}
+                      value={form.businessName}
                       onChange={handleChange}
-                      placeholder="Enter your salon name"
+                      placeholder="Enter your business name"
                       className="w-full rounded-xl border border-[#E5DED5] bg-[#FDFCF9] px-4 py-3 text-sm text-[#292521] outline-none transition focus:border-[#A3AD91] focus:ring-2 focus:ring-[#A3AD91]/20"
                     />
                   </div>
 
-                  {/* Owner name */}
+                  {/* Owner / Contact Person */}
+
                   <div>
                     <label
                       htmlFor="ownerName"
@@ -253,39 +314,41 @@ export default function SalonVisitRequest() {
                       required
                       value={form.ownerName}
                       onChange={handleChange}
-                      placeholder="Enter the owner's name"
+                      placeholder="Enter the owner's or contact person's name"
                       className="w-full rounded-xl border border-[#E5DED5] bg-[#FDFCF9] px-4 py-3 text-sm text-[#292521] outline-none transition focus:border-[#A3AD91] focus:ring-2 focus:ring-[#A3AD91]/20"
                     />
                   </div>
 
-                  {/* Salon location */}
+                  {/* Business Location */}
+
                   <div>
                     <label
-                      htmlFor="salonLocation"
+                      htmlFor="businessLocation"
                       className="mb-2 block text-sm font-semibold text-[#292521]"
                     >
-                      Salon Location *
+                      Business Location *
                     </label>
 
                     <textarea
-                      id="salonLocation"
-                      name="salonLocation"
+                      id="businessLocation"
+                      name="businessLocation"
                       required
                       rows={3}
-                      value={form.salonLocation}
+                      value={form.businessLocation}
                       onChange={handleChange}
-                      placeholder="Enter your complete salon address"
+                      placeholder="Enter your complete business address"
                       className="w-full resize-none rounded-xl border border-[#E5DED5] bg-[#FDFCF9] px-4 py-3 text-sm text-[#292521] outline-none transition focus:border-[#A3AD91] focus:ring-2 focus:ring-[#A3AD91]/20"
                     />
                   </div>
 
-                  {/* Appointment date */}
+                  {/* Preferred Meeting Date */}
+
                   <div>
                     <label
                       htmlFor="appointmentDate"
                       className="mb-2 block text-sm font-semibold text-[#292521]"
                     >
-                      Preferred Appointment Date *
+                      Preferred Meeting Date *
                     </label>
 
                     <input
@@ -300,18 +363,19 @@ export default function SalonVisitRequest() {
                     />
 
                     <p className="mt-3 rounded-xl bg-[#EEF0E7] px-4 py-3 text-sm leading-relaxed text-[#665E54]">
-                      Appointments can be booked from tomorrow onwards.
-                      Same-day bookings are not available.
+                      Please select a meeting date starting from tomorrow.
+                      Same-day meetings are not available.
                     </p>
                   </div>
 
-                  {/* Appointment time */}
+                  {/* Preferred Meeting Time */}
+
                   <div>
                     <label
                       htmlFor="appointmentTime"
                       className="mb-2 block text-sm font-semibold text-[#292521]"
                     >
-                      Preferred Appointment Time *
+                      Preferred Meeting Time *
                     </label>
 
                     <input
@@ -325,8 +389,12 @@ export default function SalonVisitRequest() {
                     />
                   </div>
 
-                  {/* Submit */}
+                  {/* Submit Buttons */}
+
                   <div className="grid gap-3 pt-1 sm:grid-cols-2">
+
+                    {/* Email */}
+
                     <button
                       type="submit"
                       className="flex w-full items-center justify-center gap-2 rounded-full bg-[#292521] px-6 py-4 text-sm font-bold uppercase tracking-wider text-white transition hover:bg-[#3A342E]"
@@ -334,6 +402,8 @@ export default function SalonVisitRequest() {
                       <Mail size={16} aria-hidden />
                       Send via Email
                     </button>
+
+                    {/* WhatsApp */}
 
                     <button
                       type="button"
@@ -343,7 +413,10 @@ export default function SalonVisitRequest() {
                       <WhatsAppIcon size={17} />
                       Send via WhatsApp
                     </button>
+
                   </div>
+
+                  {/* Error Message */}
 
                   {errorMessage && (
                     <p
@@ -354,6 +427,8 @@ export default function SalonVisitRequest() {
                     </p>
                   )}
 
+                  {/* Submission Status */}
+
                   {submittedChannel && (
                     <p
                       role="status"
@@ -361,8 +436,12 @@ export default function SalonVisitRequest() {
                     >
                       {submittedChannel === 'whatsapp' ? (
                         <>
-                          Opening WhatsApp to send your salon visit request to{' '}
-                          <span className="font-semibold">{WHATSAPP_DISPLAY}</span>.{' '}
+                          Opening WhatsApp to send your business enquiry to{' '}
+                          <span className="font-semibold">
+                            {WHATSAPP_DISPLAY}
+                          </span>
+                          .{' '}
+
                           <a
                             href={lastActionUrl}
                             target="_blank"
@@ -374,13 +453,18 @@ export default function SalonVisitRequest() {
                         </>
                       ) : (
                         <>
-                          Opening your email app to send your salon visit request to{' '}
-                          <span className="font-semibold">{CONTACT_EMAIL}</span>.{' '}
+                          Opening your email app to send your business
+                          enquiry to{' '}
+                          <span className="font-semibold">
+                            {CONTACT_EMAIL}
+                          </span>
+                          .{' '}
+
                           <a
                             href={lastActionUrl}
                             className="font-semibold underline hover:text-[#665E54]"
                           >
-                            Click here if it didn&apos;t open
+                            Click here if it didn't open
                           </a>
                         </>
                       )}
