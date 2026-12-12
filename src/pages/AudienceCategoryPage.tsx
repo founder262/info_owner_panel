@@ -347,7 +347,13 @@ export default function AudienceCategoryPage({
         ========================================== */}
 
         {data.audience === 'owners' && data.video && (
-          <section className="section bg-[#F7F3EC]">
+  <section
+    className={`section ${
+      data.category === 'pets'
+        ? 'bg-[#EEF0E7]'
+        : 'bg-[#F7F3EC]'
+    }`}
+  >
             <div className="shell grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
 
               {/* Video Section Content - Left */}

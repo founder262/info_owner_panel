@@ -39,9 +39,11 @@ text: 'Be discoverable by people actively searching for a salon — and turn the
 export default function SalonOwners() {
 return (
 <>
-\<PageMeta      title="Salon Owners - REZ1"      description="Bring your salon into the digital space with REZ1. Showcase your salon information, display your listed services, promote your salon and share offers with customers."      path="/salon-owners"    />
-
-```
+<PageMeta
+  title="Salon Owners - REZ1"
+  description="Bring your salon into the digital space with REZ1. Showcase your salon information, display your listed services, promote your salon and share offers with customers."
+  path="/salon-owners"
+/>
   {/* =========================================
       SALON OWNER HERO
   ========================================= */}
