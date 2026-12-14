@@ -12,6 +12,7 @@ import Button from '@/components/Button';
 import ImageReveal from '@/components/ImageReveal';
 import { StaggerContainer, StaggerItem } from '@/components/Stagger';
 import { images } from '@/images';
+import PresentationViewer from '@/components/PresentationViewer';
 
 const benefits = [
 {
@@ -79,6 +80,13 @@ return (
             List Your Salon on REZ1
           </Button>
         </div>
+
+        <div className="mt-4">
+  <PresentationViewer
+    title="Salon Business Guide"
+    pdfUrl="/presentations/salon-guide.pdf"
+  />
+</div>
       </div>
 
       {/* Hero Image */}

@@ -1,6 +1,7 @@
 import PageMeta from '@/components/PageMeta';
 import ScrollReveal from '@/components/ScrollReveal';
 import Button from '@/components/Button';
+import PresentationViewer from '@/components/PresentationViewer';
 
 type Category = 'pets' | 'spa';
 type Audience = 'customers' | 'owners';
@@ -192,14 +193,32 @@ export default function AudienceCategoryPage({
                 {/* Owner Enquiry Button */}
 
                 {data.audience === 'owners' && (
-                  <div className="mt-8">
-                    <Button to={enquiryUrl}>
-                      {data.category === 'pets'
-                        ? 'List Your Pet Business on REZ1'
-                        : 'List Your Spa on REZ1'}
-                    </Button>
-                  </div>
-                )}
+  <div className="mt-8 space-y-4">
+
+    <div>
+      <Button to={enquiryUrl}>
+        {data.category === 'pets'
+          ? 'List Your Pet Business'
+          : 'List Your Spa'}
+      </Button>
+    </div>
+
+    <div>
+      {data.category === 'pets' ? (
+        <PresentationViewer
+          title="Pet Care Business Guide"
+          pdfUrl="/presentations/pets-guide.pdf"
+        />
+      ) : (
+        <PresentationViewer
+          title="Spa Business Guide"
+          pdfUrl="/presentations/spa-guide.pdf"
+        />
+      )}
+    </div>
+
+  </div>
+)}
               </div>
             </ScrollReveal>
 
