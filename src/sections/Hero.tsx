@@ -9,7 +9,7 @@ export default function Hero() {
       <div className="absolute inset-0 -z-20">
         <img
           src={images.homeHero.src}
-          alt="Modern salon interior"
+          alt="Personal care and wellness business interior"
           className="h-full w-full object-cover object-center"
           fetchPriority="high"
         />
@@ -30,7 +30,7 @@ export default function Hero() {
           {/* Eyebrow */}
           <p className="rz-fade-up eyebrow text-sage">
             <span className="eyebrow-line bg-sage" aria-hidden />
-            The online salon booking platform
+            Your personal care discovery platform
           </p>
 
           {/* Main Heading */}
@@ -38,13 +38,14 @@ export default function Hero() {
             className="rz-fade-up rz-delay-1 mt-5 max-w-3xl text-[clamp(2.15rem,8vw,5rem)] font-bold tracking-tight text-white sm:mt-6 sm:text-[clamp(2.7rem,6vw,4rem)] lg:text-[clamp(3.5rem,6vw,5rem)]"
             style={{ lineHeight: 1.08 }}
           >
-            Good style starts with the right place.
+            Good care starts with the right place.
           </h1>
 
           {/* Description */}
           <p className="rz-fade-up rz-delay-2 mt-5 max-w-xl text-[14px] leading-relaxed text-white/85 sm:mt-6 sm:text-base md:text-lg">
-            Discover salons, explore their services and find appointments
-            that fit your schedule with REZ1.
+            Discover salons, explore spa and wellness experiences,
+            find pet care services and explore convenient booking
+            options with REZ1.
           </p>
 
         </div>
@@ -52,35 +53,38 @@ export default function Hero() {
         {/* Information Cards */}
         <div className="rz-fade-up rz-delay-3 mt-10 w-full sm:mt-12 lg:mt-14">
 
-          <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid w-full grid-cols-1 gap-2.5 sm:gap-3 md:grid-cols-3 md:gap-3 lg:gap-4">
 
-            {/* Salon Discovery */}
-            <div className="min-w-0">
+            {/* Find Services */}
+            <div className="w-full min-w-0">
               <HeroChip
                 icon="search"
-                label="Salon discovery"
-                value="Find salons near you"
+                label="Service discovery"
+                value="Find services near you"
                 delay="0.6s"
+                className="min-h-[76px] w-full px-4 py-4 sm:min-h-[68px]"
               />
             </div>
 
-            {/* Listed Services */}
-            <div className="min-w-0">
+            {/* Business Categories */}
+            <div className="w-full min-w-0">
               <HeroChip
                 icon="scissors"
-                label="Listed services"
-                value="Cuts · Colour · Styling"
+                label="Business categories"
+                value="Men · Women · Unisex · Spa · Pet Care"
                 delay="1s"
+                className="min-h-[76px] w-full px-4 py-4 sm:min-h-[68px]"
               />
             </div>
 
-            {/* Appointment Availability */}
-            <div className="min-w-0 sm:col-span-2 lg:col-span-1">
+            {/* Slot Booking */}
+            <div className="w-full min-w-0">
               <HeroChip
                 icon="calendar"
-                label="Appointment availability"
-                value="Tue 10:00 · Wed 09:00"
+                label="Slot booking"
+                value="Available 24/7"
                 delay="1.4s"
+                className="min-h-[76px] w-full px-4 py-4 sm:min-h-[68px]"
               />
             </div>
 

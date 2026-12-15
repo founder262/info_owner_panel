@@ -11,8 +11,8 @@ export default function About() {
   return (
     <>
       <PageMeta
-        title="About - REZ1"
-        description="REZ1 is an online salon booking platform that connects customers with participating salons. Learn what REZ1 is and why the platform exists."
+        title="About REZ1 - Discover Personal Care, Wellness & Pet Care"
+        description="Discover REZ1, a platform connecting customers with salons, spas and pet care businesses. Explore services, discover businesses and connect with the right providers."
         path="/about"
       />
 
@@ -36,12 +36,13 @@ export default function About() {
               className="rz-fade-up rz-delay-1 mt-5 text-[clamp(1.75rem,4vw,2.875rem)] font-bold text-ink"
               style={{ lineHeight: 1.18 }}
             >
-              A platform built around one simple connection.
+              Connecting people with the care they are looking for.
             </h1>
 
             <p className="rz-fade-up rz-delay-2 mt-5 max-w-xl text-[15px] leading-relaxed text-taupe md:text-[16.5px]">
-              Between the people looking for a great salon and the salons
-              waiting to welcome them.
+              From personal grooming and beauty to wellness and pet care,
+              REZ1 brings customers and service providers together through
+              one connected platform.
             </p>
           </div>
 
@@ -84,27 +85,28 @@ export default function About() {
             </p>
 
             <h2 className="mt-4 text-[clamp(1.5rem,3.2vw,2.25rem)] font-bold leading-tight text-ink">
-              The platform between customers and salons.
+              One platform for personal care, wellness and pet care.
             </h2>
 
             <p className="mt-5 text-[15px] leading-relaxed text-taupe md:text-[16px]">
-              REZ1 is an online salon booking platform that brings
-              customers and participating salons together in one place.
-              It gives customers a convenient way to discover salons,
-              explore their services and find suitable appointment times.
+              REZ1 is an online discovery and booking platform that
+              connects customers with participating salons, spas and
+              pet care businesses. Customers can explore different
+              businesses, discover their services and find options
+              that suit their individual needs.
             </p>
 
             <p className="mt-4 text-[15px] leading-relaxed text-taupe md:text-[16px]">
-              For salon owners, REZ1 provides an opportunity to establish
-              a digital presence and showcase their business to customers
-              looking for salon services.
+              From men's grooming, women's beauty and unisex services
+              to spa treatments and pet grooming, REZ1 brings different
+              service categories together in one convenient digital space.
             </p>
 
             <p className="mt-4 text-[15px] leading-relaxed text-taupe md:text-[16px]">
-              REZ1 itself is not a salon and does not provide beauty or
-              grooming services. Those services are provided by the
-              participating salons. REZ1 brings customers and salons
-              together through a connected digital platform.
+              REZ1 does not directly provide salon, spa, beauty or pet
+              care services. These are offered by participating businesses.
+              Our role is to help customers discover these providers and
+              help businesses present their services to potential customers.
             </p>
           </ScrollReveal>
 
@@ -116,25 +118,25 @@ export default function About() {
         <div className="shell">
           <SectionHeading
             eyebrow="Why REZ1 exists"
-            title="Finding a salon should feel as good as the visit."
+            title="Making it easier to discover the right services."
           />
 
           <div className="mt-12 grid gap-8 md:mt-16 md:grid-cols-3 md:gap-8">
             {[
               {
                 icon: Compass,
-                title: 'Discovery was scattered',
-                text: 'Salons live on word of mouth, walk-ins and scattered listings. REZ1 brings participating salons together in one discoverable place.',
+                title: 'Discovery should be simple',
+                text: 'Finding the right salon, spa or pet care provider can take time. REZ1 brings participating businesses and their services together in one discoverable place.',
               },
               {
                 icon: Sparkles,
-                title: 'Good salons deserve visibility',
-                text: 'A salon needs to be discovered before customers can experience its services. REZ1 helps salons establish their digital presence.',
+                title: 'Every business deserves visibility',
+                text: 'Whether it is a salon, wellness centre or pet care business, REZ1 helps participating businesses establish their digital presence and showcase what they offer.',
               },
               {
                 icon: Handshake,
-                title: 'Both sides benefit',
-                text: 'Customers can discover salons and explore their services, while salon owners get an opportunity to connect with potential customers.',
+                title: 'Connecting both sides',
+                text: 'Customers get a convenient way to explore services and discover providers, while business owners get an opportunity to reach potential customers.',
               },
             ].map(({ icon: Icon, title, text }, i) => (
               <ScrollReveal key={title} delay={i * 90}>
@@ -171,8 +173,8 @@ export default function About() {
             </span>
 
             <p className="mt-2 font-heading text-[clamp(1.25rem,2.8vw,1.75rem)] font-semibold leading-snug text-ivory">
-              Our purpose is simple: connect customers with the right salons,
-              and salons with the right customers.
+              Our purpose is to bring people and businesses closer,
+              making personal care, wellness and pet care easier to discover.
             </p>
 
             <p className="mt-6 text-[13px] font-bold uppercase tracking-[0.22em] text-ivory/50">
@@ -206,24 +208,26 @@ export default function About() {
             </p>
 
             <h2 className="mt-4 text-[clamp(1.5rem,3.2vw,2.25rem)] font-bold leading-tight text-ink">
-              Building better connections, one salon at a time.
+              Creating a more connected personal care experience.
             </h2>
 
             <p className="mt-5 text-[15px] leading-relaxed text-taupe md:text-[16px]">
-              REZ1 aims to create a platform where customers can discover
-              participating salons more easily and explore the services
-              available to them.
+              Our vision is to build a connected platform where customers
+              can discover participating salons, explore spa and wellness
+              experiences, and find trusted pet care providers.
             </p>
 
             <p className="mt-4 text-[15px] leading-relaxed text-taupe md:text-[16px]">
-              We want salon owners to have more opportunities to establish
-              their digital presence, showcase their services and reach
-              customers who are looking for their next salon visit.
+              We want businesses across men's grooming, women's beauty,
+              unisex services, spa and pet care to have opportunities
+              to establish their digital presence and showcase their
+              services to potential customers.
             </p>
 
             <p className="mt-4 text-[15px] leading-relaxed text-taupe md:text-[16px]">
-              Our focus is on making the connection between customers
-              and salons more convenient through REZ1.
+              As REZ1 grows, our focus remains on bringing more service
+              providers and customers together through a simple,
+              accessible and convenient digital experience.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -232,7 +236,7 @@ export default function About() {
               </Button>
 
               <Button to="/salon-owners" variant="secondary">
-                For salon owners
+                For business owners
               </Button>
             </div>
           </ScrollReveal>

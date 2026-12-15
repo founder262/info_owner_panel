@@ -9,8 +9,8 @@ export default function Home() {
   return (
     <>
       <PageMeta
-        title="Salon Booking & Promotions - REZ1"
-        description="Discover salons, explore services, book appointments and promote your salon with REZ1. One platform connecting customers and salon businesses."
+        title="Personal Care Booking & Discovery - REZ1"
+        description="Discover salons, spas and pet care businesses with REZ1. Explore services, find suitable providers and discover convenient booking options on one platform."
         path="/"
       />
 
@@ -23,15 +23,15 @@ export default function Home() {
           <AudienceShowcase
             reverse
             eyebrow="For customers"
-            title="Find a place that gets your style."
-            description="Explore participating salons, discover their listed services and understand the booking experience through REZ1."
+            title="Find the right care for every need."
+            description="Discover participating salons, spas and pet care businesses. Explore their services, compare what they offer and find the right place for your personal care and wellness needs."
             image={images.homeCustomerPreview}
           />
 
           <AudienceShowcase
-            eyebrow="For salon owners"
+            eyebrow="For business owners"
             title="Your business deserves to be discovered."
-            description="Bring your salon into the digital space and connect with potential customers through REZ1."
+            description="Bring your salon, spa or pet care business into the digital space. Showcase your services, present your facilities and help potential customers discover what makes your business special through REZ1."
             image={images.homeOwnerPreview}
           />
         </div>

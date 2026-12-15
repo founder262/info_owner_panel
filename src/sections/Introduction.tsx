@@ -41,20 +41,22 @@ export default function Introduction() {
               </p>
 
               <h2 className="mt-0 text-[clamp(1.5rem,3.2vw,2.25rem)] font-bold lg:mt-4">
-                Bringing salons and customers closer.
+                Bringing customers and businesses closer.
               </h2>
 
               <p className="mt-5 text-[15px] leading-relaxed text-taupe md:text-[16.5px]">
-                REZ1 is an online booking platform for salons. Customers
-                discover participating salons, explore what each one offers
-                and find appointment times that fit their schedule — all in
-                one place.
+                REZ1 is an online discovery and booking platform connecting
+                customers with salons, spas and pet care businesses.
+                Customers can discover participating businesses, explore
+                their services and find options that suit their needs —
+                all in one place.
               </p>
 
               <p className="mt-4 text-[15px] leading-relaxed text-taupe md:text-[16.5px]">
-                For salons, REZ1 opens a digital door: a place to present
-                your salon, list your services and be found by people
-                actively looking for their next appointment.
+                For business owners, REZ1 provides a digital space to
+                showcase their business, present their services and
+                facilities, and help potential customers discover what
+                they offer.
               </p>
 
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -65,17 +67,17 @@ export default function Introduction() {
                   </p>
 
                   <p className="mt-1 text-[13.5px] leading-relaxed text-taupe">
-                    A clearer way to find the right salon.
+                    Discover salons, spas and pet care services in one place.
                   </p>
                 </div>
 
                 <div className="border-l-2 border-terracotta pl-4">
                   <p className="font-heading text-[14px] font-bold text-ink">
-                    For salons
+                    For business owners
                   </p>
 
                   <p className="mt-1 text-[13.5px] leading-relaxed text-taupe">
-                    A digital presence that works for you.
+                    Build your digital presence and showcase your services.
                   </p>
                 </div>
 

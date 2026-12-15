@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import PageMeta from '@/components/PageMeta';
 import ScrollReveal from '@/components/ScrollReveal';
 import Button from '@/components/Button';
@@ -152,6 +153,126 @@ export default function AudienceCategoryPage({
 
   const enquiryUrl = `/salon-visit-request?type=${data.category}`;
 
+  const showPetOwnerVideo =
+    data.audience === 'owners' &&
+    data.category === 'pets' &&
+    Boolean(data.video);
+
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const speedMenuRef = useRef<HTMLDivElement>(null);
+
+  const [isMuted, setIsMuted] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [playbackRate, setPlaybackRate] = useState(1);
+  const [speedMenuOpen, setSpeedMenuOpen] = useState(false);
+  const [videoProgress, setVideoProgress] = useState(0);
+  const [videoDuration, setVideoDuration] = useState(0);
+  const [currentTime, setCurrentTime] = useState(0);
+
+  // Close playback speed menu when clicking outside or pressing Escape.
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent | TouchEvent) => {
+      if (
+        speedMenuRef.current &&
+        !speedMenuRef.current.contains(event.target as Node)
+      ) {
+        setSpeedMenuOpen(false);
+      }
+    };
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setSpeedMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('touchstart', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('touchstart', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, []);
+
+  const toggleSound = () => {
+    const video = videoRef.current;
+
+    if (!video) return;
+
+    const nextMuted = !isMuted;
+
+    video.muted = nextMuted;
+    setIsMuted(nextMuted);
+  };
+
+  const togglePlay = async () => {
+    const video = videoRef.current;
+
+    if (!video) return;
+
+    if (video.paused) {
+      try {
+        await video.play();
+        setIsPlaying(true);
+      } catch {
+        setIsPlaying(false);
+      }
+    } else {
+      video.pause();
+      setIsPlaying(false);
+    }
+  };
+
+  const selectPlaybackSpeed = (speed: number) => {
+    const video = videoRef.current;
+
+    if (!video) return;
+
+    video.playbackRate = speed;
+    setPlaybackRate(speed);
+    setSpeedMenuOpen(false);
+  };
+
+  const updateVideoProgress = () => {
+    const video = videoRef.current;
+
+    if (!video || !video.duration) return;
+
+    setCurrentTime(video.currentTime);
+    setVideoDuration(video.duration);
+
+    setVideoProgress(
+      (video.currentTime / video.duration) * 100,
+    );
+  };
+
+  const seekVideo = (
+    event: React.ChangeEvent<HTMLInputElement>,
+  ) => {
+    const video = videoRef.current;
+
+    if (!video || !video.duration) return;
+
+    const newTime =
+      (Number(event.target.value) / 100) * video.duration;
+
+    video.currentTime = newTime;
+    setCurrentTime(newTime);
+    setVideoProgress(Number(event.target.value));
+  };
+
+  const formatTime = (time: number) => {
+    if (!Number.isFinite(time)) return '0:00';
+
+    const minutes = Math.floor(time / 60);
+    const seconds = Math.floor(time % 60);
+
+    return `${minutes}:${seconds.toString().padStart(2, '0')}`;
+  };
+
   return (
     <>
       <PageMeta
@@ -161,12 +282,12 @@ export default function AudienceCategoryPage({
       />
 
       <main className={`overflow-hidden ${data.background}`}>
-
         {/* HERO SECTION */}
 
-        <section className={`rz-frame relative overflow-hidden ${data.background}`}>
+        <section
+          className={`rz-frame relative overflow-hidden ${data.background}`}
+        >
           <div className="shell grid items-center gap-10 pb-16 pt-12 md:gap-12 md:pb-24 md:pt-16 lg:grid-cols-2">
-
             {/* Hero Content */}
 
             <ScrollReveal className="order-1 min-w-0 lg:order-1">
@@ -177,6 +298,7 @@ export default function AudienceCategoryPage({
                     style={{ backgroundColor: data.accent }}
                     aria-hidden
                   />
+
                   <span style={{ color: data.accent }}>
                     {data.eyebrow}
                   </span>
@@ -193,32 +315,30 @@ export default function AudienceCategoryPage({
                 {/* Owner Enquiry Button */}
 
                 {data.audience === 'owners' && (
-  <div className="mt-8 space-y-4">
+                  <div className="mt-8 space-y-4">
+                    <div>
+                      <Button to={enquiryUrl}>
+                        {data.category === 'pets'
+                          ? 'List Your Pet Business'
+                          : 'List Your Spa'}
+                      </Button>
+                    </div>
 
-    <div>
-      <Button to={enquiryUrl}>
-        {data.category === 'pets'
-          ? 'List Your Pet Business'
-          : 'List Your Spa'}
-      </Button>
-    </div>
-
-    <div>
-      {data.category === 'pets' ? (
-        <PresentationViewer
-          title="Pet Care Business Guide"
-          pdfUrl="/presentations/pets-guide.pdf"
-        />
-      ) : (
-        <PresentationViewer
-          title="Spa Business Guide"
-          pdfUrl="/presentations/spa-guide.pdf"
-        />
-      )}
-    </div>
-
-  </div>
-)}
+                    <div>
+                      {data.category === 'pets' ? (
+                        <PresentationViewer
+                          title="Pet Care Business Guide"
+                          pdfUrl="/presentations/pets-guide.pdf"
+                        />
+                      ) : (
+                        <PresentationViewer
+                          title="Spa Business Guide"
+                          pdfUrl="/presentations/spa-guide.pdf"
+                        />
+                      )}
+                    </div>
+                  </div>
+                )}
               </div>
             </ScrollReveal>
 
@@ -237,7 +357,6 @@ export default function AudienceCategoryPage({
                 />
               </div>
             </ScrollReveal>
-
           </div>
         </section>
 
@@ -245,7 +364,6 @@ export default function AudienceCategoryPage({
 
         <section className="section bg-white">
           <div className="shell grid min-w-0 items-center gap-10 lg:grid-cols-2 lg:gap-20">
-
             {/* Second Image */}
 
             <ScrollReveal className="order-2 min-w-0 lg:order-1">
@@ -271,6 +389,7 @@ export default function AudienceCategoryPage({
                   style={{ backgroundColor: data.accent }}
                   aria-hidden
                 />
+
                 <span style={{ color: data.accent }}>
                   {data.eyebrow}
                 </span>
@@ -294,82 +413,263 @@ export default function AudienceCategoryPage({
                       className="mt-2 h-2 w-2 shrink-0 rounded-full"
                       style={{ backgroundColor: data.accent }}
                     />
+
                     {point}
                   </li>
                 ))}
               </ul>
             </ScrollReveal>
-
           </div>
         </section>
 
-        {/* OWNER VIDEO SECTION */}
+        {/* PET CARE OWNERS VIDEO SECTION - ABOVE FOOTER */}
 
-        {data.audience === 'owners' && data.video && (
-          <section
-            className={`section ${
-              data.category === 'pets'
-                ? 'bg-[#EEF0E7]'
-                : 'bg-[#F7F3EC]'
-            }`}
-          >
-            <div className="shell grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        {showPetOwnerVideo && (
+          <section className="section bg-[#EEF0E7]">
+            <div className="shell grid min-w-0 items-center gap-8 md:gap-12 lg:grid-cols-2 lg:gap-16">
+              {/* Left Side - Content */}
 
-              {/* Video Section Content */}
-
-              <ScrollReveal className="min-w-0">
+              <ScrollReveal className="order-1 min-w-0">
                 <p className="eyebrow">
                   <span
                     className="eyebrow-line"
                     style={{ backgroundColor: data.accent }}
                     aria-hidden
                   />
+
                   <span style={{ color: data.accent }}>
-                    {data.videoEyebrow}
+                    Discover REZ1
                   </span>
                 </p>
 
-                <h2 className="mt-5 max-w-xl text-[clamp(1.7rem,3.5vw,2.7rem)] font-bold leading-[1.15] text-espresso">
-                  {data.videoTitle}
+                <h2 className="mt-4 text-[clamp(1.5rem,3.2vw,2.25rem)] font-bold leading-tight text-espresso">
+                  Give your pet care business the visibility it deserves.
                 </h2>
 
-                <p className="mt-6 max-w-lg text-[16px] leading-8 text-taupe">
-                  {data.videoDescription}
+                <p className="mt-5 text-[15px] leading-relaxed text-taupe md:text-[16px]">
+                  Showcase your pet care services, introduce your facilities
+                  and help more pet owners discover what makes your business
+                  special through REZ1.
                 </p>
 
-                <p className="mt-6 max-w-lg text-[14px] font-medium leading-7 text-espresso">
-                  {data.videoClosing}
+                <p className="mt-4 text-[15px] leading-relaxed text-taupe md:text-[16px]">
+                  Bring your business closer to potential customers and create
+                  more opportunities to grow your presence in the pet care
+                  industry.
+                </p>
+
+                <p className="mt-5 font-heading text-[14px] font-bold text-espresso">
+                  Your business. Your services. More opportunities to be discovered.
                 </p>
               </ScrollReveal>
 
-              {/* Video Player */}
+              {/* Right Side - Promotional Video */}
 
               <ScrollReveal
-                className="min-w-0"
                 delay={120}
+                className="order-2 min-w-0"
               >
-                <div className="group relative aspect-video overflow-hidden rounded-[26px] bg-espresso shadow-lg">
-                  <video
-                    className="h-full w-full object-cover"
-                    controls
-                    playsInline
-                    preload="metadata"
-                    poster={data.videoPoster}
-                    controlsList="nodownload"
-                  >
-                    <source
-                      src={data.video}
-                      type="video/mp4"
-                    />
-                    Your browser does not support HTML video.
-                  </video>
+                <div className="relative z-10 w-full">
+                  {/* Video Wrapper - Does not clip the speed dropdown */}
+
+                  <div className="group relative aspect-video w-full rounded-[26px] bg-espresso shadow-[0_15px_40px_rgba(0,0,0,0.15)]">
+                    {/* Video Image Clipping Container */}
+
+                    <div className="absolute inset-0 overflow-hidden rounded-[26px]">
+                      <video
+                        ref={videoRef}
+                        src={data.video}
+                        poster={data.videoPoster}
+                        autoPlay
+                        muted={isMuted}
+                        loop
+                        playsInline
+                        preload="metadata"
+                        onPlay={() => setIsPlaying(true)}
+                        onPause={() => setIsPlaying(false)}
+                        onTimeUpdate={updateVideoProgress}
+                        onLoadedMetadata={updateVideoProgress}
+                        aria-label="REZ1 pet care business promotional video"
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+
+                    {/* REZ1 Badge */}
+
+                    <div className="absolute left-4 top-4 z-10 flex items-center gap-2 rounded-full bg-ivory/95 px-4 py-2 shadow-md backdrop-blur-sm">
+                      <span className="h-2 w-2 rounded-full bg-sage" />
+
+                      <span className="text-[11px] font-bold text-espresso">
+                        REZ1 Pet Care Promotion
+                      </span>
+                    </div>
+
+                    {/* Custom Video Controls */}
+
+                    <div className="absolute inset-x-0 bottom-0 z-20 rounded-b-[26px] bg-gradient-to-t from-black/90 via-black/55 to-transparent px-3 pb-3 pt-12 sm:px-4">
+                      {/* Control Row */}
+
+                      <div className="flex min-w-0 items-center gap-1.5 sm:gap-3">
+                        {/* Play / Pause */}
+
+                        <button
+                          type="button"
+                          onClick={togglePlay}
+                          aria-label={isPlaying ? 'Pause video' : 'Play video'}
+                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white transition hover:bg-white/20"
+                        >
+                          {isPlaying ? (
+                            <svg
+                              viewBox="0 0 24 24"
+                              className="h-5 w-5"
+                              fill="currentColor"
+                              aria-hidden="true"
+                            >
+                              <path d="M7 5h4v14H7zM15 5h4v14h-4z" />
+                            </svg>
+                          ) : (
+                            <svg
+                              viewBox="0 0 24 24"
+                              className="h-5 w-5"
+                              fill="currentColor"
+                              aria-hidden="true"
+                            >
+                              <path d="M8 5v14l11-7z" />
+                            </svg>
+                          )}
+                        </button>
+
+                        {/* Time */}
+
+                        <span className="whitespace-nowrap text-[10px] font-medium text-white sm:text-[11px]">
+                          {formatTime(currentTime)} / {formatTime(videoDuration)}
+                        </span>
+
+                        {/* Sound Toggle */}
+
+                        <button
+                          type="button"
+                          onClick={toggleSound}
+                          aria-label={isMuted ? 'Enable sound' : 'Mute sound'}
+                          className="ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white transition hover:bg-white/20"
+                        >
+                          {isMuted ? (
+                            <svg
+                              viewBox="0 0 24 24"
+                              className="h-5 w-5"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+                              <path d="m17 9 4 6m0-6-4 6" />
+                            </svg>
+                          ) : (
+                            <svg
+                              viewBox="0 0 24 24"
+                              className="h-5 w-5"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+                              <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+                              <path d="M19 5a10 10 0 0 1 0 14" />
+                            </svg>
+                          )}
+                        </button>
+
+                        {/* Playback Speed Menu */}
+
+                        <div
+                          ref={speedMenuRef}
+                          className="relative z-[100] shrink-0"
+                        >
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setSpeedMenuOpen((previous) => !previous)
+                            }
+                            aria-label="Change video playback speed"
+                            aria-expanded={speedMenuOpen}
+                            aria-haspopup="true"
+                            className="flex h-9 min-w-[54px] items-center justify-center gap-1 rounded-md border border-white/30 bg-black/50 px-2 text-[11px] font-bold text-white transition hover:bg-white/20"
+                          >
+                            {playbackRate}x
+
+                            <svg
+                              viewBox="0 0 24 24"
+                              className={`h-3 w-3 transition-transform ${
+                                speedMenuOpen ? 'rotate-180' : ''
+                              }`}
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              aria-hidden="true"
+                            >
+                              <path d="m6 9 6 6 6-6" />
+                            </svg>
+                          </button>
+
+                          {/* Speed Dropdown - Opens Above the Controls */}
+
+                          {speedMenuOpen && (
+                            <div
+                              role="menu"
+                              className="absolute bottom-full right-0 z-[110] mb-2 w-28 overflow-hidden rounded-lg border border-white/20 bg-[#241C19] p-1 shadow-2xl"
+                            >
+                              {[0.5, 1, 1.25, 1.5, 2].map((speed) => (
+                                <button
+                                  key={speed}
+                                  type="button"
+                                  role="menuitem"
+                                  onClick={() => selectPlaybackSpeed(speed)}
+                                  className={`flex w-full items-center justify-between rounded-md px-3 py-2.5 text-left text-xs font-semibold transition ${
+                                    playbackRate === speed
+                                      ? 'bg-[#A3AD91] text-[#241C19]'
+                                      : 'text-white hover:bg-white/15'
+                                  }`}
+                                >
+                                  <span>{speed}x</span>
+
+                                  {playbackRate === speed && (
+                                    <span aria-hidden="true">✓</span>
+                                  )}
+                                </button>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Video Progress Bar */}
+
+                      <input
+                        type="range"
+                        min="0"
+                        max="100"
+                        step="0.1"
+                        value={videoProgress}
+                        onChange={seekVideo}
+                        aria-label="Video progress"
+                        className="mt-2 h-1.5 w-full cursor-pointer accent-[#A3AD91]"
+                        style={{
+                          accentColor: '#A3AD91',
+                        }}
+                      />
+                    </div>
+                  </div>
                 </div>
               </ScrollReveal>
-
             </div>
           </section>
         )}
-
       </main>
     </>
   );
