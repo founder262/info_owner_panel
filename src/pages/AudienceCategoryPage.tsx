@@ -3,6 +3,7 @@ import PageMeta from '@/components/PageMeta';
 import ScrollReveal from '@/components/ScrollReveal';
 import Button from '@/components/Button';
 import PresentationViewer from '@/components/PresentationViewer';
+import { trackCategoryView } from '@/utils/analytics';
 
 type Category = 'pets' | 'spa';
 type Audience = 'customers' | 'owners';
@@ -158,6 +159,10 @@ export default function AudienceCategoryPage({
     data.category === 'pets' &&
     Boolean(data.video);
 
+  useEffect(() => {
+    trackCategoryView(data.category, data.audience);
+  }, [data.category, data.audience]);
+
   const videoRef = useRef<HTMLVideoElement>(null);
   const speedMenuRef = useRef<HTMLDivElement>(null);
 
@@ -277,11 +282,19 @@ export default function AudienceCategoryPage({
     <>
       <PageMeta
         path={`/${data.audience === 'customers' ? 'customers' : 'salon-owners'}/${data.category}`}
-        title={`${data.category === 'pets' ? 'Pet Care' : 'Spa & Wellness'} - REZ1`}
+        title={
+          data.category === 'pets'
+            ? data.audience === 'customers'
+              ? 'Pet Grooming & Care for Customers | Rez1 Info'
+              : 'Pet Care Business Owners | Rez1 Info'
+            : data.audience === 'customers'
+              ? 'Spa & Wellness for Customers | Rez1 Info'
+              : 'Spa & Wellness Business Owners | Rez1 Info'
+        }
         description={data.description}
       />
 
-      <main className={`overflow-hidden ${data.background}`}>
+      <div className={`overflow-hidden ${data.background}`}>
         {/* HERO SECTION */}
 
         <section
@@ -352,6 +365,8 @@ export default function AudienceCategoryPage({
                 <img
                   src={data.image}
                   alt={data.imageAlt}
+                  width={1600}
+                  height={data.audience === 'owners' && data.category === 'spa' ? 1168 : 1167}
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                   fetchPriority="high"
                 />
@@ -371,6 +386,8 @@ export default function AudienceCategoryPage({
                 <img
                   src={data.sectionImage}
                   alt={data.sectionImageAlt}
+                  width={1600}
+                  height={1167}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                 />
@@ -670,7 +687,7 @@ export default function AudienceCategoryPage({
             </div>
           </section>
         )}
-      </main>
+      </div>
     </>
   );
 }

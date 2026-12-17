@@ -41,8 +41,8 @@ export default function SalonOwners() {
 return (
 <>
 <PageMeta
-  title="Salon Owners - REZ1"
-  description="Bring your salon into the digital space with REZ1. Showcase your salon information, display your listed services, promote your salon and share offers with customers."
+  title="Rez1 for Business Owners | Discover Business Benefits"
+  description="Bring your salon into the digital space with REZ1. Showcase your salon information, display listed services, promote your salon and share exclusive offers with customers."
   path="/salon-owners"
 />
   {/* =========================================

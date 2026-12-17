@@ -1,5 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#241C19"/>
-  <text x="30" y="42" font-family="Manrope, Arial, sans-serif" font-size="28" font-weight="800" fill="#F7F3EC" text-anchor="middle">REZ</text>
-  <text x="50" y="42" font-family="Manrope, Arial, sans-serif" font-size="28" font-weight="800" fill="#A3AD91" text-anchor="middle">1</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="REZ1 logo">
+  <circle cx="32" cy="32" r="30.5" fill="#C9A25F" stroke="#241C19" stroke-width="1.5" />
+  <circle cx="22.5" cy="22" r="5.5" fill="none" stroke="#0B0908" stroke-width="3.6" />
+  <circle cx="22.5" cy="42" r="5.5" fill="none" stroke="#0B0908" stroke-width="3.6" />
+  <line x1="26.5" y1="38" x2="44.5" y2="20" stroke="#0B0908" stroke-width="4.2" stroke-linecap="round" />
+  <line x1="26.5" y1="26" x2="29.5" y2="29" stroke="#0B0908" stroke-width="4.2" stroke-linecap="round" />
+  <line x1="35.5" y1="35" x2="44.5" y2="44" stroke="#0B0908" stroke-width="4.2" stroke-linecap="round" />
 </svg>

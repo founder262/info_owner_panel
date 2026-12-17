@@ -11,8 +11,8 @@ export default function About() {
   return (
     <>
       <PageMeta
-        title="About REZ1 - Discover Personal Care, Wellness & Pet Care"
-        description="Discover REZ1, a platform connecting customers with salons, spas and pet care businesses. Explore services, discover businesses and connect with the right providers."
+        title="About Rez1 | Learn About the REZ1 Platform"
+        description="Discover REZ1, a platform connecting customers with men's, women's and unisex salons, spas and pet care businesses. Learn how Rez1 Info explains the platform."
         path="/about"
       />
 

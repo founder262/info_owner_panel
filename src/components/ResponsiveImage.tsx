@@ -49,6 +49,8 @@ export default function ResponsiveImage({
     <img
       src={asset.src}
       alt={asset.alt}
+      width={asset.width}
+      height={asset.height}
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
       sizes={sizes}

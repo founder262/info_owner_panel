@@ -3,6 +3,7 @@ import { Mail, MapPin, Clock, CheckCircle2, AlertCircle } from 'lucide-react';
 import PageMeta from '@/components/PageMeta';
 import ScrollReveal from '@/components/ScrollReveal';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
+import { trackContactClick } from '@/utils/analytics';
 import {
   CONTACT_EMAIL,
   WHATSAPP_DISPLAY,
@@ -75,6 +76,7 @@ export default function Contact() {
       const whatsappUrl = buildWhatsAppUrl(body);
       setLastActionUrl(whatsappUrl);
       setSubmittedChannel('whatsapp');
+      trackContactClick('whatsapp');
       window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
       return;
     }
@@ -82,6 +84,7 @@ export default function Contact() {
     const mailtoUrl = buildMailtoUrl(values.subject.trim(), body);
     setLastActionUrl(mailtoUrl);
     setSubmittedChannel('email');
+    trackContactClick('email');
     window.location.href = mailtoUrl;
   };
 
@@ -98,8 +101,8 @@ export default function Contact() {
   return (
     <>
       <PageMeta
-        title="Contact - REZ1"
-        description="Get in touch with the REZ1 team. Send a message about the platform, the customer experience or the salon owner experience."
+        title="Contact Rez1 | Get in Touch"
+        description="Get in touch with the Rez1 Info team. Send a message about the REZ1 platform, customer discovery or salon, spa and pet business partnerships."
         path="/contact"
       />
 

@@ -7,6 +7,7 @@ import ImageReveal from '@/components/ImageReveal';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
 import { images } from '@/images';
 
+import { trackContactClick } from '@/utils/analytics';
 import {
   CONTACT_EMAIL,
   WHATSAPP_DISPLAY,
@@ -149,6 +150,7 @@ export default function SalonVisitRequest() {
 
       setLastActionUrl(whatsappUrl);
       setSubmittedChannel('whatsapp');
+      trackContactClick('partnership_whatsapp');
 
       window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
       return;
@@ -160,6 +162,7 @@ export default function SalonVisitRequest() {
 
     setLastActionUrl(mailtoUrl);
     setSubmittedChannel('email');
+    trackContactClick('partnership_email');
 
     window.location.href = mailtoUrl;
   };
@@ -172,8 +175,8 @@ export default function SalonVisitRequest() {
   return (
     <>
       <PageMeta
-        title="Business Partnership - REZ1"
-        description="Connect your salon, pet care business or spa with REZ1. Meet our team and discover opportunities to showcase your services and reach more customers."
+        title="List Your Business on Rez1 | Business Partnership"
+        description="Connect your salon, spa or pet care business with REZ1. Meet our team and discover opportunities to showcase your services and reach more customers."
         path="/salon-visit-request"
       />
 
@@ -227,7 +230,7 @@ export default function SalonVisitRequest() {
                 </p>
 
                 <div className="mt-7 space-y-6">
-                  {pageContent.benefits.map((benefit, index) => (
+                  {pageContent.benefits.map((benefit) => (
                     <div
                       key={benefit.title}
                       className="border-l-2 border-[#A3AD91] pl-4"

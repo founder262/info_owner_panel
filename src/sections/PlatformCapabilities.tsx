@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import ScrollReveal from '@/components/ScrollReveal';
 import ResponsiveImage from '@/components/ResponsiveImage';
 import { StaggerContainer, StaggerItem } from '@/components/Stagger';
@@ -38,7 +40,7 @@ export default function PlatformCapabilities() {
         <ScrollReveal className="max-w-2xl">
           <p className="eyebrow">
             <span className="eyebrow-line" aria-hidden />
-            Platform capabilities
+            How does Rez1 work?
           </p>
 
           <h2 className="mt-4 text-[clamp(1.5rem,3.2vw,2.25rem)] font-bold">
@@ -47,8 +49,8 @@ export default function PlatformCapabilities() {
 
           <p className="mt-4 text-[15px] leading-relaxed text-taupe md:text-[16px]">
             From discovering personal care businesses to exploring
-            services and available slots, REZ1 brings different
-            service categories together in one platform.
+            services, special offers and available slots, REZ1 brings
+            customers and business owners together on one connected platform.
           </p>
         </ScrollReveal>
 
@@ -90,6 +92,23 @@ export default function PlatformCapabilities() {
           ))}
 
         </StaggerContainer>
+
+        <ScrollReveal className="mt-12 flex flex-wrap items-center gap-6 border-t border-espresso/10 pt-8">
+          <Link
+            to="/salon-promotion"
+            className="inline-flex items-center gap-2 font-heading text-[13.5px] font-bold text-espresso transition-colors hover:text-terracotta-deep"
+          >
+            Learn how salon owners promote offers on REZ1
+            <ArrowRight size={15} aria-hidden />
+          </Link>
+          <Link
+            to="/salon-visit-request"
+            className="inline-flex items-center gap-2 font-heading text-[13.5px] font-bold text-taupe transition-colors hover:text-espresso"
+          >
+            Request a business partnership visit
+            <ArrowRight size={15} aria-hidden />
+          </Link>
+        </ScrollReveal>
       </div>
     </section>
   );

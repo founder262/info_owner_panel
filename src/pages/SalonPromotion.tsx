@@ -11,8 +11,8 @@ export default function SalonPromotion() {
   return (
     <>
       <PageMeta
-        title="Promote Your Salon - REZ1"
-        description="Promote your salon through REZ1. Advertise your business and share special offers with customers through the REZ1 platform."
+        title="Promote Your Salon & Exclusive Offers | Rez1 Info"
+        description="Promote your salon through REZ1. Advertise your salon business and share exclusive offers with customers discovering services on the REZ1 platform."
         path="/salon-promotion"
       />
 
@@ -131,7 +131,9 @@ export default function SalonPromotion() {
             <div className="w-full overflow-hidden rounded-[26px] bg-white p-3 shadow-sm sm:p-4">
               <img
                 src="/images/salon-promotion/salon-advertising.webp"
-                alt="Modern premium salon interior prepared for customer discovery"
+                alt="Modern salon interior showcased for customer discovery on REZ1"
+                width={1200}
+                height={896}
                 loading="lazy"
                 className="aspect-[4/3] w-full rounded-[20px] object-cover transition-transform duration-700 hover:scale-[1.03]"
               />
@@ -193,7 +195,9 @@ export default function SalonPromotion() {
             <div className="w-full overflow-hidden rounded-[26px] bg-ivory p-3 shadow-sm sm:p-4">
               <img
                 src="/images/salon-promotion/special-offers.webp"
-                alt="Professional hairstylist providing a premium salon service"
+                alt="Professional hairstylist providing a salon service promoted on REZ1"
+                width={1200}
+                height={896}
                 loading="lazy"
                 className="aspect-[4/3] w-full rounded-[20px] object-cover transition-transform duration-700 hover:scale-[1.03]"
               />

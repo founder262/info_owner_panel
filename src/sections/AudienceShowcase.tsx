@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import ScrollReveal from '@/components/ScrollReveal';
 import ResponsiveImage from '@/components/ResponsiveImage';
 import type { ImageAsset } from '@/images';
@@ -8,6 +10,8 @@ interface AudienceShowcaseProps {
   image: ImageAsset;
   eyebrow: string;
   reverse?: boolean;
+  ctaTo?: string;
+  ctaLabel?: string;
 }
 
 export default function AudienceShowcase({
@@ -16,6 +20,8 @@ export default function AudienceShowcase({
   image,
   eyebrow,
   reverse = false,
+  ctaTo,
+  ctaLabel,
 }: AudienceShowcaseProps) {
   return (
     <div className="grid min-w-0 items-center gap-6 lg:grid-cols-2 lg:gap-14 lg:gap-x-20">
@@ -69,6 +75,22 @@ export default function AudienceShowcase({
           <p className="mt-4 max-w-md text-[15px] leading-relaxed text-taupe md:text-[16px]">
             {description}
           </p>
+
+          {ctaTo && ctaLabel && (
+            <div className="mt-6">
+              <Link
+                to={ctaTo}
+                className="group inline-flex items-center gap-2 font-heading text-[13.5px] font-bold text-espresso underline decoration-sage decoration-2 underline-offset-4 transition-colors hover:text-terracotta-deep"
+              >
+                {ctaLabel}
+                <ArrowRight
+                  size={15}
+                  className="transition-transform duration-300 group-hover:translate-x-1"
+                  aria-hidden
+                />
+              </Link>
+            </div>
+          )}
 
         </div>
       </ScrollReveal>

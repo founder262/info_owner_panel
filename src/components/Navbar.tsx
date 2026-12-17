@@ -13,12 +13,14 @@ function Logo() {
   return (
     <Link
       to="/"
-      aria-label="REZ1 home"
-      className="flex shrink-0 items-center"
+      aria-label="Rez1 Info home"
+      className="flex shrink-0 items-center gap-2.5"
     >
       <img
         src="/images/rez1-logo.png"
-        alt="REZ1"
+        alt="Rez1 Info logo"
+        width={203}
+        height={179}
         className="
           h-12 w-auto max-w-[100px]
           object-contain

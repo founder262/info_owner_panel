@@ -39,8 +39,8 @@ export default function Customers() {
   return (
     <>
       <PageMeta
-        title="Customer Experience - REZ1"
-        description="Discover participating salons, explore salon profiles, view listed services and find appointments that fit your schedule with REZ1."
+        title="Rez1 for Customers | Explore Services and Benefits"
+        description="Discover participating men's, women's and unisex salons, explore salon profiles, view listed services and find appointments that fit your schedule with REZ1."
         path="/customers"
       />
 

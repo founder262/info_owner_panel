@@ -9,8 +9,11 @@ export default function Hero() {
       <div className="absolute inset-0 -z-20">
         <img
           src={images.homeHero.src}
-          alt="Personal care and wellness business interior"
+          alt={images.homeHero.alt}
+          width={images.homeHero.width}
+          height={images.homeHero.height}
           className="h-full w-full object-cover object-center"
+          decoding="sync"
           fetchPriority="high"
         />
       </div>
@@ -30,7 +33,7 @@ export default function Hero() {
           {/* Eyebrow */}
           <p className="rz-fade-up eyebrow text-sage">
             <span className="eyebrow-line bg-sage" aria-hidden />
-            Your personal care discovery platform
+            Rez1 Info &middot; Salon, Spa &amp; Pet Care Platform
           </p>
 
           {/* Main Heading */}
@@ -43,9 +46,9 @@ export default function Hero() {
 
           {/* Description */}
           <p className="rz-fade-up rz-delay-2 mt-5 max-w-xl text-[14px] leading-relaxed text-white/85 sm:mt-6 sm:text-base md:text-lg">
-            Discover salons, explore spa and wellness experiences,
-            find pet care services and explore convenient booking
-            options with REZ1.
+            Discover Rez1 — your guide to how the REZ1 platform connects
+            customers and business owners across men&apos;s, women&apos;s and
+            unisex salons, spa &amp; wellness, and pet grooming services.
           </p>
 
         </div>
